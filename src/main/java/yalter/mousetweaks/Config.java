@@ -12,6 +12,9 @@ public class Config {
 	public boolean rmbTweak = true;
 	public boolean lmbTweakWithItem = true;
 	public boolean lmbTweakWithoutItem = true;
+	public boolean lmbTweakFlame = true;
+	public int flameMinDelay = 2;
+	public int flameMaxDelay = 5;
 	public boolean wheelTweak = true;
 	public WheelSearchOrder wheelSearchOrder = WheelSearchOrder.LAST_TO_FIRST;
 	public WheelScrollDirection wheelScrollDirection = WheelScrollDirection.NORMAL;
@@ -38,6 +41,9 @@ public class Config {
 		rmbTweak = Integer.parseInt(properties.getProperty(Constants.CONFIG_RMB_TWEAK)) != 0;
 		lmbTweakWithItem = Integer.parseInt(properties.getProperty(Constants.CONFIG_LMB_TWEAK_WITH_ITEM)) != 0;
 		lmbTweakWithoutItem = Integer.parseInt(properties.getProperty(Constants.CONFIG_LMB_TWEAK_WITHOUT_ITEM)) != 0;
+		lmbTweakFlame = Integer.parseInt(properties.getProperty(Constants.CONFIG_LMB_TWEAK_FLAME)) != 0;
+		flameMinDelay = Integer.parseInt(properties.getProperty(Constants.CONFIG_FLAME_MIN_DELAY));
+		flameMaxDelay = Integer.parseInt(properties.getProperty(Constants.CONFIG_FLAME_MAX_DELAY));
 		wheelTweak = Integer.parseInt(properties.getProperty(Constants.CONFIG_WHEEL_TWEAK)) != 0;
 		wheelSearchOrder = WheelSearchOrder.fromId(Integer.parseInt(properties.getProperty(Constants.CONFIG_WHEEL_SEARCH_ORDER)));
 		wheelScrollDirection = WheelScrollDirection.fromId(Integer.parseInt(properties.getProperty(Constants.CONFIG_WHEEL_SCROLL_DIRECTION)));
@@ -52,6 +58,9 @@ public class Config {
 		properties.setProperty(Constants.CONFIG_RMB_TWEAK, rmbTweak ? "1" : "0");
 		properties.setProperty(Constants.CONFIG_LMB_TWEAK_WITH_ITEM, lmbTweakWithItem ? "1" : "0");
 		properties.setProperty(Constants.CONFIG_LMB_TWEAK_WITHOUT_ITEM, lmbTweakWithoutItem ? "1" : "0");
+		properties.setProperty(Constants.CONFIG_LMB_TWEAK_FLAME, lmbTweakFlame ? "1" : "0");
+		properties.setProperty(Constants.CONFIG_FLAME_MIN_DELAY, String.valueOf(flameMinDelay));
+		properties.setProperty(Constants.CONFIG_FLAME_MAX_DELAY, String.valueOf(flameMaxDelay));
 		properties.setProperty(Constants.CONFIG_WHEEL_TWEAK, wheelTweak ? "1" : "0");
 		properties.setProperty(Constants.CONFIG_WHEEL_SEARCH_ORDER, String.valueOf(wheelSearchOrder.ordinal()));
 		properties.setProperty(Constants.CONFIG_WHEEL_SCROLL_DIRECTION, String.valueOf(wheelScrollDirection.ordinal()));
@@ -115,6 +124,9 @@ public class Config {
 		defaultValues.setProperty(Constants.CONFIG_RMB_TWEAK, "1");
 		defaultValues.setProperty(Constants.CONFIG_LMB_TWEAK_WITH_ITEM, "1");
 		defaultValues.setProperty(Constants.CONFIG_LMB_TWEAK_WITHOUT_ITEM, "1");
+		defaultValues.setProperty(Constants.CONFIG_LMB_TWEAK_FLAME, "1");
+		defaultValues.setProperty(Constants.CONFIG_FLAME_MIN_DELAY, "2");
+		defaultValues.setProperty(Constants.CONFIG_FLAME_MAX_DELAY, "5");
 		defaultValues.setProperty(Constants.CONFIG_WHEEL_TWEAK, "1");
 		defaultValues.setProperty(Constants.CONFIG_WHEEL_SEARCH_ORDER, "1");
 		defaultValues.setProperty(Constants.CONFIG_WHEEL_SCROLL_DIRECTION, "0");

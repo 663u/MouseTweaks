@@ -37,6 +37,9 @@ public class ConfigGuiFactory implements IModGuiFactory {
         private static Property rmbTweak = new Property("RMB tweak", "true", Property.Type.BOOLEAN);
         private static Property lmbTweakWithItem = new Property("LMB tweak with item", "true", Property.Type.BOOLEAN);
         private static Property lmbTweakWithoutItem = new Property("LMB tweak without item", "true", Property.Type.BOOLEAN);
+        private static Property lmbTweakFlame = new Property("LMB tweak flame", "true", Property.Type.BOOLEAN);
+        private static Property flameMinDelay = new Property("Flame minimum delay (ticks)", "2", Property.Type.INTEGER);
+        private static Property flameMaxDelay = new Property("Flame maximum delay (ticks)", "5", Property.Type.INTEGER);
         private static Property wheelTweak = new Property("Wheel tweak", "true", Property.Type.BOOLEAN);
         private static Property wheelSearchOrder = new Property("Wheel tweak search order", "Last to first", Property.Type.STRING, new String[] { "First to last", "Last to first" });
         private static Property wheelScrollDirection = new Property("Wheel tweak scroll direction", "Down to push, up to pull", Property.Type.STRING, new String[] { "Down to push, up to pull", "Up to push, down to pull" });
@@ -55,6 +58,9 @@ public class ConfigGuiFactory implements IModGuiFactory {
             list.add(new ConfigElement(rmbTweak));
             list.add(new ConfigElement(lmbTweakWithItem));
             list.add(new ConfigElement(lmbTweakWithoutItem));
+            list.add(new ConfigElement(lmbTweakFlame));
+            list.add(new ConfigElement(flameMinDelay));
+            list.add(new ConfigElement(flameMaxDelay));
             list.add(new ConfigElement(wheelTweak));
             list.add(new ConfigElement(wheelSearchOrder));
             list.add(new ConfigElement(wheelScrollDirection));
@@ -75,6 +81,9 @@ public class ConfigGuiFactory implements IModGuiFactory {
                 rmbTweak.set(Main.config.rmbTweak);
                 lmbTweakWithItem.set(Main.config.lmbTweakWithItem);
                 lmbTweakWithoutItem.set(Main.config.lmbTweakWithoutItem);
+                lmbTweakFlame.set(Main.config.lmbTweakFlame);
+                flameMinDelay.set(Main.config.flameMinDelay);
+                flameMaxDelay.set(Main.config.flameMaxDelay);
                 wheelTweak.set(Main.config.wheelTweak);
                 wheelSearchOrder.set(
                     (Main.config.wheelSearchOrder == WheelSearchOrder.FIRST_TO_LAST)
@@ -98,6 +107,9 @@ public class ConfigGuiFactory implements IModGuiFactory {
             Main.config.rmbTweak = rmbTweak.getBoolean();
             Main.config.lmbTweakWithItem = lmbTweakWithItem.getBoolean();
             Main.config.lmbTweakWithoutItem = lmbTweakWithoutItem.getBoolean();
+            Main.config.lmbTweakFlame = lmbTweakFlame.getBoolean();
+            Main.config.flameMinDelay = Math.max(1, flameMinDelay.getInt());
+            Main.config.flameMaxDelay = Math.max(1, flameMaxDelay.getInt());
             Main.config.wheelTweak = wheelTweak.getBoolean();
             Main.config.wheelSearchOrder =
                 wheelSearchOrder.getString().equals("First to last")

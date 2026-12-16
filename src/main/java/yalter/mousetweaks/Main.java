@@ -34,6 +34,11 @@ public class Main
 	private static boolean oldRMBDown = false;
 	private static boolean disableForThisContainer = false;
 	private static boolean disableWheelForThisContainer = false;
+	private static final java.util.List<Slot> flameQueue = new java.util.ArrayList<Slot>();
+	private static final java.util.List<net.minecraft.item.Item> flameItems = new java.util.ArrayList<net.minecraft.item.Item>();
+	private static final java.util.Random flameRandom = new java.util.Random();
+	private static long flameNextClick = 0L;
+	private static Slot flameLastSlot = null;
 
 	private static IGuiScreenHandler handler = null;
 
@@ -118,6 +123,10 @@ public class Main
 		if (currentScreen == null) {
 			// Reset stuff
 			oldGuiScreen = null;
+			flameQueue.clear();
+			flameItems.clear();
+			flameNextClick = 0L;
+			flameLastSlot = null;
 			oldSelectedSlot = null;
 			firstRightClickedSlot = null;
 			disableForThisContainer = false;
@@ -142,6 +151,10 @@ public class Main
 
 		if (oldGuiScreen != currentScreen) {
 			oldGuiScreen = currentScreen;
+			flameQueue.clear();
+			flameItems.clear();
+			flameNextClick = 0L;
+			flameLastSlot = null;
 
 			Logger.DebugLog("You have just opened " + currentScreen.getClass().getSimpleName() + ".");
 
@@ -176,6 +189,22 @@ public class Main
 
 		if (disableForThisContainer)
 			return;
+
+		long flameNow = System.currentTimeMillis();
+		if (!flameQueue.isEmpty() && flameNow >= flameNextClick) {
+			Slot flameSlot = flameQueue.remove(0);
+			net.minecraft.item.Item expectedItem = flameItems.remove(0);
+			ItemStack flameStack = flameSlot.getStack();
+			if (flameStack != null && flameStack.getItem() == expectedItem)
+				handler.clickSlot(flameSlot, MouseButton.LEFT, true);
+
+			int minDelay = Math.max(1, config.flameMinDelay);
+			int maxDelay = Math.max(minDelay, config.flameMaxDelay);
+			int delayTicks = minDelay + flameRandom.nextInt(maxDelay - minDelay + 1);
+			if (flameRandom.nextInt(100) < 12)
+				delayTicks++;
+			flameNextClick = flameNow + delayTicks * 50L;
+		}
 
 		Slot selectedSlot = handler.getSlotUnderMouse();
 
@@ -256,13 +285,73 @@ public class Main
 					}
 				} else if (config.lmbTweakWithoutItem) {
 					if (targetStack != null && shiftIsDown && !handler.isIgnored(selectedSlot)) {
-						handler.clickSlot(selectedSlot, MouseButton.LEFT, true);
+						if (config.lmbTweakFlame)
+							flameEnqueue(selectedSlot);
+						else
+							handler.clickSlot(selectedSlot, MouseButton.LEFT, true);
 					}
 				}
 			}
 		}
 
 		handleWheel(selectedSlot);
+	}
+
+
+	private static void flameEnqueue(Slot selectedSlot) {
+		if (selectedSlot == null)
+			return;
+
+		if (flameLastSlot == null) {
+			flameAdd(selectedSlot);
+			flameLastSlot = selectedSlot;
+			return;
+		}
+
+		if (flameLastSlot == selectedSlot)
+			return;
+
+		int startX = flameLastSlot.xDisplayPosition;
+		int startY = flameLastSlot.yDisplayPosition;
+		int endX = selectedSlot.xDisplayPosition;
+		int endY = selectedSlot.yDisplayPosition;
+		int steps = Math.max(Math.abs(endX - startX), Math.abs(endY - startY)) / 18;
+
+		if (steps > 1) {
+			List<Slot> slots = handler.getSlots();
+			for (int step = 1; step < steps; step++) {
+				int x = startX + (endX - startX) * step / steps;
+				int y = startY + (endY - startY) * step / steps;
+				Slot closest = null;
+				int closestDistance = Integer.MAX_VALUE;
+				for (Slot slot : slots) {
+					int dx = slot.xDisplayPosition - x;
+					int dy = slot.yDisplayPosition - y;
+					int distance = dx * dx + dy * dy;
+					if (distance < closestDistance) {
+						closestDistance = distance;
+						closest = slot;
+					}
+				}
+				if (closest != null && closestDistance <= 81)
+					flameAdd(closest);
+			}
+		}
+
+		flameAdd(selectedSlot);
+		flameLastSlot = selectedSlot;
+	}
+
+	private static void flameAdd(Slot slot) {
+		if (slot == null || flameQueue.size() >= 24 || handler.isIgnored(slot) || handler.isCraftingOutput(slot))
+			return;
+
+		ItemStack stack = slot.getStack();
+		if (stack == null || flameQueue.contains(slot))
+			return;
+
+		flameQueue.add(slot);
+		flameItems.add(stack.getItem());
 	}
 
 	private static void handleWheel(Slot selectedSlot) {
