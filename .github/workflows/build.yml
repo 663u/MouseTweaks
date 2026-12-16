@@ -22,3 +22,10 @@ jobs:
         run: chmod +x ./gradlew
       - name: Build
         run: ./gradlew setupCIWorkspace build --stacktrace
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: MouseTweaks-1.8.9-Flame
+          path: build/libs/*.jar
+          if-no-files-found: error
+          retention-days: 14
