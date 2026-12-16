@@ -12,7 +12,7 @@ buildscript {
 		}
 		maven {
 			name = 'sponge'
-			url = 'http://repo.spongepowered.org/maven'
+			url = 'https://repo.spongepowered.org/maven'
 		}
 	}
 	dependencies {
@@ -66,13 +66,13 @@ sourceSets {
 
 processResources {
 	inputs.property "version", project.version
-	inputs.property "mcversion", project.minecraft.version
+	inputs.property "mcversion", "1.8.9"
 
 	from(sourceSets.main.resources.srcDirs) {
 		include 'mcmod.info'
 		include 'litemod.json'
 
-		expand 'version':project.version, 'mcversion':project.minecraft.version
+		expand 'version':project.version, 'mcversion':"1.8.9"
 	}
 
 	from(sourceSets.main.resources.srcDirs) {

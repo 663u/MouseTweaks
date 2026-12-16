@@ -295,6 +295,9 @@ public class Main
 		}
 
 		handleWheel(selectedSlot);
+
+		if (!Mouse.isButtonDown(0))
+			flameLastSlot = null;
 	}
 
 

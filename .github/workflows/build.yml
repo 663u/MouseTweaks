@@ -21,4 +21,4 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
       - name: Build
-        run: ./gradlew build --stacktrace
+        run: ./gradlew setupCIWorkspace build --stacktrace
